@@ -1,0 +1,11 @@
+#!/bin/bash
+
+if [ "${_OSXCROSS_OPENSDK_SDKROOT_SET:-0}" = "1" ]; then
+    unset _OSXCROSS_OPENSDK_SDKROOT_SET
+    unset SDKROOT
+fi
+
+if [ "${_OSXCROSS_OPENSDK_BUILD_SYSROOT_SET:-0}" = "1" ]; then
+    unset _OSXCROSS_OPENSDK_BUILD_SYSROOT_SET
+    unset CONDA_BUILD_SYSROOT
+fi

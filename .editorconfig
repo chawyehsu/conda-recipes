@@ -14,7 +14,7 @@ trim_trailing_whitespace = false
 [*.bat]
 end_of_line = crlf
 
-[*.{json,xml,yml,yaml}]
+[*.{sh,json,xml,yml,yaml}]
 indent_size = 2
 
 [*.json]

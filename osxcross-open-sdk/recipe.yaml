@@ -1,0 +1,58 @@
+# The SDK version used for compilation is determined by the `variants`
+# configuration, not by the version of the `osxcross-open-sdk` builder
+# itself (the source code for which is fetched via a specific commit ID).
+# The version of the resulting SDK output is derived from the `sdk_version`
+# variable within `variants` and the `build.number`. Therefore, please
+# update the `variants` configuration as needed and increment the
+# `build.number` accordingly.
+schema_version: 1
+
+context:
+  name: osxcross-open-sdk
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ sdk_version }}
+
+source:
+  - url: https://github.com/tpoechtrager/osxcross-open-sdk/archive/82b266db60eb0053012a1c7fc0230386f2cf88de.zip
+    sha256: 6c95d94e59b571b70209548900c443087d1a5b30aa07e38fcd41c07ada904ed9
+
+build:
+  noarch: generic
+  number: 0
+  skip: win
+
+requirements:
+  build:
+    - clang
+    - git-lfs
+    - python
+  run:
+    - __unix
+
+tests:
+  - package_contents:
+      files:
+        - osxcross-open-sdk/OpenSDK.json
+        - osxcross-open-sdk/SDKSettings.json
+        - osxcross-open-sdk/SDKSettings.plist
+        - etc/conda/activate.d/activate_osxcross-open-sdk.sh
+        - etc/conda/deactivate.d/deactivate_osxcross-open-sdk.sh
+
+about:
+  homepage: https://github.com/tpoechtrager/osxcross-open-sdk
+  license: 0BSD AND APSL-1.1 AND APSL-2.0 AND BSD-2-Clause AND BSD-3-Clause AND MIT AND Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND Apache-2.0 WITH Swift-exception AND Zlib AND bzip2-1.0.6 AND LicenseRef-Public-Domain
+  license_file:
+    - ${{ PREFIX }}/osxcross-open-sdk/usr/share/licenses/*
+  summary: A macOS SDK for OSXCross and other toolchains, built from open source only
+  description: |
+    The Open SDK is a macOS SDK built from open source only (by make-open-sdk.sh).
+    It contains nothing proprietary of Apple's: no file, header text or symbol
+    list is taken from an SDK or a program made by Apple, so it can be shared,
+    for example in public container images and in CI jobs.
+  repository: https://github.com/tpoechtrager/osxcross-open-sdk
+
+extra:
+  recipe-maintainers:
+    - chawyehsu

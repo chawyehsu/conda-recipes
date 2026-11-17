@@ -1,0 +1,7 @@
+# All available versions to build can be listed via
+#   make-open-sdk.sh --list-releases
+# or on https://github.com/tpoechtrager/osxcross-open-sdk/blob/master/data/releases.txt
+sdk_version:
+  - "11.3"
+  # - "15.5"
+  # - "26.5"
