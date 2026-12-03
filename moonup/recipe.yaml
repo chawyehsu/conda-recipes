@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: moonup
-  version: "0.6.1"
+  version: "0.7.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/chawyehsu/moonup/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: e7e264e3d642591389c417f81b102511b33f47b81a75f6ae7a4cb7403878b3b0
+  sha256: 3929c3fbe08fb0a866b28602be3c242100d4edbccaf1391f5b3a0478fc3a66ab
 
 build:
   number: 0
