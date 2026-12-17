@@ -370,13 +370,17 @@ jobs:
           }
 
           if ($allFiles.Count) {
-            $paths = $allFiles | ForEach-Object { $_.FullName }
             Write-Host "Publishing $($allFiles.Count) files:"
-            $paths | ForEach-Object { Write-Host "- $_" }
-            pixi run rattler-build upload --log-style plain anaconda @paths
-            Assert-LastExitCode "Anaconda upload"
-            pixi run rattler-build upload --log-style plain prefix @paths `
-              --generate-attestation --store-github-attestation --skip-existing
-            Assert-LastExitCode "Prefix upload"
+            foreach ($file in $allFiles) {
+              $path = $file.FullName
+              Write-Host "- $path"
+
+              pixi run rattler-build upload --log-style plain anaconda $path
+              Assert-LastExitCode "Anaconda upload: $path"
+
+              pixi run rattler-build upload --log-style plain prefix $path `
+                --generate-attestation --store-github-attestation --skip-existing
+              Assert-LastExitCode "Prefix upload: $path"
+            }
           }
         }
