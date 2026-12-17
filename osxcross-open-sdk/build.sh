@@ -25,11 +25,23 @@ exec "${REAL_CLANG}" "\${args[@]}"
 EOF
 chmod +x "${WRAPPER}"
 
+# patch on linux host
+if [[ "$(uname)" == "Linux" ]]; then
+  # run fetch step in order to perform shebang patches to sources
+  # shellcheck disable=SC2154
+  ./make-open-sdk.sh -s fetch --macos "${sdk_version}" --clang "${WRAPPER}"
+  # hardcoded shebang patches
+  ## /bin/sh
+  find "${SRC_DIR}/build/src/xnu" -type f -name "*.sh" -exec sed -i.bak "1s|^#!.*/bin/sh.*|#!/usr/bin/env bash|" {} +
+  ## perl
+  find "${SRC_DIR}/build/src/Libc" -type f -name "*.pl" -exec sed -i.bak "1s|^#!.*|#!${BUILD_PREFIX}/bin/perl|" {} +
+fi
+
 # shellcheck disable=SC2154
 ./make-open-sdk.sh --macos "${sdk_version}" --clang "${WRAPPER}"
 cd out/
 files=(*.tar.xz)
-tar xzf "${files[0]}"
+tar xJf "${files[0]}"
 dirs=(*.sdk)
 mkdir -p "${PREFIX}/osxcross-open-sdk"
 # -f: with --keep-build the previous install's files are mode 444 and plain cp
