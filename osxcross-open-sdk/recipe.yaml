@@ -18,7 +18,8 @@ source:
   - url: https://github.com/tpoechtrager/osxcross-open-sdk/archive/82b266db60eb0053012a1c7fc0230386f2cf88de.zip
     sha256: 6c95d94e59b571b70209548900c443087d1a5b30aa07e38fcd41c07ada904ed9
     patches:
-      - 0001-fix-build-support-conda-build-prefix-and-use-bash-fo.patch
+      - if: build_platform == "linux-64"
+        then: 0001-fix-build-support-conda-build-prefix-and-use-bash-fo.patch
 
 build:
   noarch: generic
