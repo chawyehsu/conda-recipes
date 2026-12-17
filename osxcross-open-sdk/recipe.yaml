@@ -56,7 +56,7 @@ about:
     The Open SDK is a macOS SDK built from open source only (by make-open-sdk.sh).
     It contains nothing proprietary of Apple's: no file, header text or symbol
     list is taken from an SDK or a program made by Apple, so it can be shared,
-    for example in public container images and in CI jobs.
+    for example in public container images and in CI jobs
   repository: https://github.com/tpoechtrager/osxcross-open-sdk
 
 extra:
