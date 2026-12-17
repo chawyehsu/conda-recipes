@@ -32,7 +32,11 @@ if [[ "$(uname)" == "Linux" ]]; then
   ./make-open-sdk.sh -s fetch --macos "${sdk_version}" --clang "${WRAPPER}"
   # hardcoded shebang patches
   ## /bin/sh
-  find "${SRC_DIR}/build/src/xnu" -type f -name "*.sh" -exec sed -i.bak "1s|^#!.*/bin/sh|#!/bin/bash|" {} +
+  ## https://github.com/tpoechtrager/osxcross-open-sdk/blob/82b266db60eb0053012a1c7fc0230386f2cf88de/lib/headers.sh#L35
+  mkdir -p "$HOME/.local/bin"
+  ln -sf "$(command -v bash)" "$HOME/.local/bin/sh"
+  export PATH="$HOME/.local/bin:$PATH"
+  # find "${SRC_DIR}/build/src/xnu" -type f -name "*.sh" -exec sed -i.bak "1s|^#!.*/bin/sh|#!/bin/bash|" {} +
   ## perl
   find "${SRC_DIR}/build/src/Libc" -type f -name "*.pl" -exec sed -i.bak "1s|^#!.*|#!${BUILD_PREFIX}/bin/perl|" {} +
 fi
