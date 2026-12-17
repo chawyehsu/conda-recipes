@@ -38,5 +38,7 @@ mkdir -p "${PREFIX}/osxcross-open-sdk"
 cp -Rf "${dirs[0]}"/* "${PREFIX}/osxcross-open-sdk/"
 
 mkdir -p "${PREFIX}/etc/conda/activate.d" "${PREFIX}/etc/conda/deactivate.d"
-cp "${RECIPE_DIR}/activate.sh" "${PREFIX}/etc/conda/activate.d/activate_osxcross-open-sdk.sh"
-cp "${RECIPE_DIR}/deactivate.sh" "${PREFIX}/etc/conda/deactivate.d/deactivate_osxcross-open-sdk.sh"
+# ensure the open-sdk environment is activated before the osx sdkroot one
+# see: https://github.com/conda-forge/osx-sysroot-feedstock/pull/11
+cp "${RECIPE_DIR}/activate.sh" "${PREFIX}/etc/conda/activate.d/activate_00_osxcross-open-sdk.sh"
+cp "${RECIPE_DIR}/deactivate.sh" "${PREFIX}/etc/conda/deactivate.d/deactivate_00_osxcross-open-sdk.sh"

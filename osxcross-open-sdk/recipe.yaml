@@ -43,8 +43,8 @@ tests:
         - osxcross-open-sdk/OpenSDK.json
         - osxcross-open-sdk/SDKSettings.json
         - osxcross-open-sdk/SDKSettings.plist
-        - etc/conda/activate.d/activate_osxcross-open-sdk.sh
-        - etc/conda/deactivate.d/deactivate_osxcross-open-sdk.sh
+        - etc/conda/activate.d/activate_00_osxcross-open-sdk.sh
+        - etc/conda/deactivate.d/deactivate_00_osxcross-open-sdk.sh
 
 about:
   homepage: https://github.com/tpoechtrager/osxcross-open-sdk
