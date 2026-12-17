@@ -25,8 +25,11 @@ build:
 
 requirements:
   build:
+    - bison
     - clang
     - git-lfs
+    - make
+    - perl
     - python
   run:
     - __unix
