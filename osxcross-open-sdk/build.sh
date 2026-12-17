@@ -32,7 +32,7 @@ if [[ "$(uname)" == "Linux" ]]; then
   ./make-open-sdk.sh -s fetch --macos "${sdk_version}" --clang "${WRAPPER}"
   # hardcoded shebang patches
   ## /bin/sh
-  find "${SRC_DIR}/build/src/xnu" -type f -name "*.sh" -exec sed -i.bak "1s|^#!.*/bin/sh.*|#!/usr/bin/env bash|" {} +
+  find "${SRC_DIR}/build/src/xnu" -type f -name "*.sh" -exec sed -i.bak "1s|^#!.*/bin/sh|#!/bin/bash|" {} +
   ## perl
   find "${SRC_DIR}/build/src/Libc" -type f -name "*.pl" -exec sed -i.bak "1s|^#!.*|#!${BUILD_PREFIX}/bin/perl|" {} +
 fi
