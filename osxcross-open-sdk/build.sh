@@ -25,22 +25,6 @@ exec "${REAL_CLANG}" "\${args[@]}"
 EOF
 chmod +x "${WRAPPER}"
 
-# patch on linux host
-if [[ "$(uname)" == "Linux" ]]; then
-  # run fetch step in order to perform shebang patches to sources
-  # shellcheck disable=SC2154
-  ./make-open-sdk.sh -s fetch --macos "${sdk_version}" --clang "${WRAPPER}"
-  # hardcoded shebang patches
-  ## /bin/sh
-  ## https://github.com/tpoechtrager/osxcross-open-sdk/blob/82b266db60eb0053012a1c7fc0230386f2cf88de/lib/headers.sh#L35
-  SH_TMP_BIN="$(mktemp -d)"
-  ln -sf "$(command -v bash)" "$SH_TMP_BIN/sh"
-  export PATH="$SH_TMP_BIN:$PATH"
-  # find "${SRC_DIR}/build/src/xnu" -type f -name "*.sh" -exec sed -i.bak "1s|^#!.*/bin/sh|#!/bin/bash|" {} +
-  ## perl
-  find "${SRC_DIR}/build/src/Libc" -type f -name "*.pl" -exec sed -i.bak "1s|^#!.*|#!${BUILD_PREFIX}/bin/perl|" {} +
-fi
-
 # shellcheck disable=SC2154
 ./make-open-sdk.sh --macos "${sdk_version}" --clang "${WRAPPER}"
 cd out/

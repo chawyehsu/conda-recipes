@@ -1,0 +1,42 @@
+From 81c2aae627ba021059a1e40aff81b44ddea718b2 Mon Sep 17 00:00:00 2001
+From: Chawye Hsu <su+git@chawyehsu.com>
+Date: Thu, 17 Dec 2026 22:40:01 +0800
+Subject: [PATCH] fix(build): support conda build prefix and use bash for posix
+ script
+
+Signed-off-by: Chawye Hsu <su+git@chawyehsu.com>
+---
+ lib/common.sh  | 3 ++-
+ lib/headers.sh | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/lib/common.sh b/lib/common.sh
+index c61f2f3..6bcc9b7 100644
+--- a/lib/common.sh
++++ b/lib/common.sh
+@@ -459,7 +459,8 @@ clean_work() {
+ # (The scripts start `bash`: on the BSDs it is in /usr/local/bin, so the
+ # directory of the running bash is added to the PATH if it is not a standard one.)
+ case $(dirname "$BASH") in /usr/bin|/bin|/usr/sbin) AENV_PATH=;; *) AENV_PATH=:$(dirname "$BASH");; esac
+-aenv() { env -i HOME="$HOME" PATH="$HOST/bin:/usr/bin:/bin:/usr/sbin$AENV_PATH" TERM=dumb \
++# `$BUILD_PREFIX/bin`: support bin from conda isolated build env
++aenv() { env -i HOME="$HOME" PATH="${BUILD_PREFIX:+$BUILD_PREFIX/bin:}$HOST/bin:/usr/bin:/bin:/usr/sbin$AENV_PATH" TERM=dumb \
+   CLANG="$CLANG_PATH" "$@"; }
+ 
+ # plain_env COMMAND...: run COMMAND in a clean environment with only the
+diff --git a/lib/headers.sh b/lib/headers.sh
+index 15b247a..f57c361 100644
+--- a/lib/headers.sh
++++ b/lib/headers.sh
+@@ -32,7 +32,7 @@ step_headers() {
+   mkdir -p "$STAGE/gen/sdkroot/usr/local/libexec" "$STAGE/gen/work"
+   headers_availability
+   cp "$STAGE/avail/availability" "$STAGE/gen/sdkroot/usr/local/libexec/availability.pl"
+-  sh "$SRC/xnu/bsd/sys/make_posix_availability.sh" "$STAGE_INC/sys/_posix_availability.h"
++  bash "$SRC/xnu/bsd/sys/make_posix_availability.sh" "$STAGE_INC/sys/_posix_availability.h"
+   bash "$SRC/xnu/bsd/sys/make_symbol_aliasing.sh" "$STAGE/gen/sdkroot" "$STAGE_INC/sys/_symbol_aliasing.h"
+   (cd "$STAGE/gen/work" && run_unifdef -t "$SRC/xnu/bsd/kern/syscalls.master" > bsd.syscalls.master
+    run_logged "$STAGE/gen/makesyscalls.log" sh "$SRC/xnu/bsd/kern/makesyscalls.sh" bsd.syscalls.master header
+-- 
+2.56.1
+
