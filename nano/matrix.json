@@ -2,8 +2,8 @@
   "include": [
     { "target": "win-64",        "os": "ubuntu-24.04"     },
     { "target": "win-arm64",     "os": "ubuntu-24.04"     },
-    { "target": "linux-64",      "os": "ubuntu-latest"    },
+    { "target": "linux-64",      "os": "ubuntu-24.04"     },
     { "target": "linux-aarch64", "os": "ubuntu-24.04-arm" },
-    { "target": "osx-arm64",     "os": "macos-26    "     }
+    { "target": "osx-arm64",     "os": "macos-26"         }
   ]
 }
